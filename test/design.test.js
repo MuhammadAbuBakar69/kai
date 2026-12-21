@@ -184,22 +184,31 @@ test("KAI styles gain no raw colors, text sizes or corners", () => {
     );
   }
 });
-test("KAI README uses the local animated demo and KAI release downloads", () => {
+// KAI: the README must describe this project honestly. It may not advertise
+// another repository's downloads, or claim a release that was never built.
+test("KAI README points at this project's releases and makes no borrowed claims", () => {
   const page = fs.readFileSync(path.join(current.root, "README.md"), "utf8");
-  const gif = "media/kai-demo.gif";
-  assert.ok(page.includes('src="' + gif + '"'));
-  const bytes = fs.readFileSync(path.join(current.root, gif));
-  assert.equal(bytes.subarray(0, 6).toString(), "GIF89a");
-  assert.ok(bytes.includes("NETSCAPE2.0"));
-  for (const download of [
-    "KAI-Windows-Setup.exe",
+  const repo = "https://github.com/MuhammadAbuBakar69/kai";
+  assert.ok(page.includes(repo + "/releases"), "README must link this repo's Releases");
+  // Artefact names it promises must match the release workflow.
+  for (const name of [
+    "KAI-<version>-win-x64-Setup.exe",
     "KAI-Windows-Portable.zip",
+    "KAI-<version>-mac-arm64.dmg",
     "KAI-Mac-AppleSilicon.dmg",
   ])
-    assert.ok(
-      page.includes(
-        "https://github.com/AryaBandhu/jiwa/releases/latest/download/" +
-          download,
-      ),
-    );
+    assert.ok(page.includes(name), "README should name " + name);
+  // No upstream download or star advertising.
+  for (const borrowed of ["AryaBandhu/jiwa/releases", "shields.io/github/stars", "shields.io/github/downloads"])
+    assert.ok(!page.includes(borrowed), "README still advertises " + borrowed);
+  // An upstream version may only appear where upstream is named as the source.
+  for (const line of page.split("\n"))
+    if (/v0\.9\.\d/.test(line))
+      assert.ok(/Jiwa|upstream|derivative/i.test(line), "unattributed version claim: " + line.trim());
+  // The demo animation it references must exist locally if referenced at all.
+  const gif = /src="(media\/[^"]+\.gif)"/.exec(page);
+  if (gif) assert.ok(fs.existsSync(path.join(current.root, gif[1])), gif[1] + " is missing");
+  // Attribution is required.
+  assert.ok(/Aryabandhu and Yashu Developer/.test(page), "upstream attribution missing from README");
+  assert.ok(/LICENSE_AND_ATTRIBUTION\.md/.test(page), "README must link the attribution document");
 });
