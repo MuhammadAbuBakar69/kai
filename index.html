@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KAI — Personal AI Desktop Agent for Windows and macOS</title>
+<meta name="description" content="KAI is an open-source desktop AI agent. Speak a request and it works your Windows PC or Mac: opens apps, arranges windows, clicks, types and reads the screen. Powered by Google Gemini." />
+<meta property="og:title" content="KAI — Personal AI Desktop Agent" />
+<meta property="og:description" content="Speak. KAI works your desktop. Open source, MIT, powered by Google Gemini." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/icon.png" />
+<link rel="icon" href="assets/icon.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="30" height="30" />KAI</a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#download">Download</a>
+      <a href="#specs">Specs</a>
+      <a href="https://github.com/MuhammadAbuBakar69/kai">GitHub</a>
+    </div>
+    <a class="btn btn-teal" href="#download">Get KAI</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span>v0.1.0 · MIT · Windows + macOS</span>
+      <h1>Say it once.<br /><em>KAI works the desktop.</em></h1>
+      <p class="lede">
+        KAI is an open-source AI desktop agent. You speak in English, Hindi or Hinglish;
+        KAI looks at the screen, decides the next step and carries it out with your own
+        keyboard and mouse. Every action is validated before it runs.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#download">Download KAI</a>
+        <a class="btn btn-ghost" href="https://github.com/MuhammadAbuBakar69/kai">Read the source</a>
+      </div>
+      <p class="hero-note">No account. No subscription. Your Gemini key stays on your machine.</p>
+      <div class="meta-row">
+        <div class="meta-item"><strong>1,033</strong><span>tests</span></div>
+        <div class="meta-item"><strong>8</strong><span>steps per turn</span></div>
+        <div class="meta-item"><strong>3</strong><span>languages</span></div>
+        <div class="meta-item"><strong>0</strong><span>servers</span></div>
+      </div>
+    </div>
+
+    <div class="mock" aria-label="KAI assistant interface preview">
+      <div class="mock-bar">
+        <span class="mock-logo">KAI</span>
+        <span class="mock-crumb">Desktop <b>/ Session</b></span>
+        <div class="mock-tabs" role="tablist" aria-label="View">
+          <button class="mock-tab" role="tab" aria-selected="true" data-panel="flow">Flow</button>
+          <button class="mock-tab" role="tab" aria-selected="false" data-panel="orbit">Orbit</button>
+          <button class="mock-tab" role="tab" aria-selected="false" data-panel="timeline">Timeline</button>
+        </div>
+      </div>
+      <div class="mock-body">
+        <aside class="mock-side">
+          <h4>Node library</h4>
+          <div class="mock-search">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            Search nodes <span style="margin-left:auto;opacity:.6">/</span>
+          </div>
+          <div class="node-grid">
+            <div class="node"><svg viewBox="0 0 24 24"><path d="M4 12h2l2-5 3 10 2.5-7 1.5 4h5"/></svg>Voice</div>
+            <div class="node"><svg viewBox="0 0 24 24"><path d="M4 5h9M8 5v14M4 19h9"/><path d="M15 12h6M18 9l3 3-3 3"/></svg>Language</div>
+            <div class="node"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M9 3h6"/></svg>Pace</div>
+            <div class="node"><svg viewBox="0 0 24 24"><path d="M2 12c3-6 6 6 9 0s4 6 7 0"/></svg>Pitch</div>
+            <div class="node"><svg viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Tone</div>
+            <div class="node"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Timing</div>
+            <div class="node"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Script</div>
+            <div class="node"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M4 10h3M4 14h3M17 10h3M17 14h3M10 4v3M14 4v3M10 17v3M14 17v3"/></svg>Response logic</div>
+            <div class="node"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Target</div>
+          </div>
+        </aside>
+
+        <div class="mock-canvas">
+          <div class="flow">
+            <div class="card">
+              <div class="card-title">What you ask for<span class="amber"></span></div>
+              <div class="chips"><span class="chip">open apps</span><span class="chip">windows</span><span class="chip">type text</span></div>
+            </div>
+            <div class="connector"></div>
+            <div class="branch">
+              <div class="card"><div class="card-title">Platforms</div><div class="chips"><span class="chip teal">Windows</span><span class="chip teal">macOS</span></div></div>
+              <div class="card"><div class="card-title">Routing</div><div class="chips"><span class="chip">voice</span><span class="chip">text</span><span class="chip">wake word</span></div></div>
+            </div>
+            <div class="connector"></div>
+            <div class="card">
+              <div class="card-title">Plan the next action<span class="amber"></span></div>
+              <div class="chips"><span class="chip">Gemini</span><span class="chip">screenshot</span><span class="chip">validated</span></div>
+            </div>
+            <div class="connector"></div>
+            <div class="card">
+              <div class="card-title">Speak the answer</div>
+              <div style="display:flex;align-items:center;gap:.5rem;margin-top:.4rem">
+                <span class="play">▶</span>
+                <div class="wave" aria-hidden="true">
+                  <i style="height:30%"></i><i style="height:62%"></i><i style="height:44%"></i><i style="height:88%"></i><i style="height:54%"></i><i style="height:72%"></i><i style="height:36%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:40%"></i>
+                </div>
+              </div>
+            </div>
+            <div class="connector"></div>
+            <div class="card">
+              <div class="card-title">Response logic</div>
+              <div class="bars">
+                <div class="bar-row"><span>Intent</span><span class="bar teal"><i style="width:78%"></i></span><span>78%</span></div>
+                <div class="bar-row"><span>Fallback</span><span class="bar coral"><i style="width:22%"></i></span><span>22%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>One loop, four honest steps</h2>
+      <p class="lede">KAI never hands the model your operating system. The model proposes a step; KAI checks it against a fixed allowlist and only then touches the mouse.</p>
+    </div>
+    <div class="grid-3">
+      <div class="tile">
+        <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3"/></svg></div>
+        <h3>1 · Look</h3>
+        <p>A screenshot and the accessibility tree of the active window. Captured only while a session is running.</p>
+      </div>
+      <div class="tile">
+        <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+        <h3>2 · Think</h3>
+        <p>Gemini returns either an answer or one structured action plan. Never free text that gets executed.</p>
+      </div>
+      <div class="tile">
+        <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>3 · Check</h3>
+        <p>Every action is validated: known verb, sane coordinates, safe shortcut. Anything unknown is refused, not attempted.</p>
+      </div>
+      <div class="tile">
+        <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M4 4l7 16 2.5-6.5L20 11z"/></svg></div>
+        <h3>4 · Act</h3>
+        <p>The platform adapter does exactly that step, then KAI looks again before continuing.</p>
+      </div>
+      <div class="tile">
+        <div class="tile-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+        <h3>Window control</h3>
+        <p>Snap side by side, minimise, maximise, move, restore. Native APIs on both platforms.</p>
+      </div>
+      <div class="tile">
+        <div class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/></svg></div>
+        <h3>Interrupt anything</h3>
+        <p>One shortcut stops the current action, and a second one disables automation entirely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Features</p>
+      <h2>Built for real desks, not demos</h2>
+    </div>
+    <div class="grid-2">
+      <div class="tile">
+        <h3>Voice, in your language</h3>
+        <p>Wake word, push-to-talk and continuous mode. English, Hindi and Hinglish, with a wake phrase you can change and a microphone picker with a level test.</p>
+      </div>
+      <div class="tile">
+        <h3>Google Gemini, on the official SDK</h3>
+        <p>KAI talks to Gemini through <code>@google/genai</code>: text, screenshots, tool calls, streaming, cancellation and usage counts. Models are discovered live, so you can switch without editing code.</p>
+      </div>
+      <div class="tile">
+        <h3>Vision that explains</h3>
+        <p>Ask “what is on my screen?” and KAI reads it back: the dialog, the error, the button it would press.</p>
+      </div>
+      <div class="tile">
+        <h3>Approvals you control</h3>
+        <p>Hands-free by default, or review before anything that matters: sending, uploading, deleting, buying, submitting, running commands.</p>
+      </div>
+      <div class="tile">
+        <h3>Keys in the OS keychain</h3>
+        <p>API keys are encrypted with the system’s secure storage. They never enter the renderer, the logs or the packaged app.</p>
+      </div>
+      <div class="tile">
+        <h3>Light on the machine</h3>
+        <p>No local model, no GPU, no background server. Expensive pieces load on demand and release when a session ends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Security</p>
+      <h2>What KAI refuses to do</h2>
+      <p class="lede">A desktop agent is a privileged program, so the limits are part of the product, not an afterthought.</p>
+    </div>
+    <div class="grid-2">
+      <div class="tile">
+        <h3>No Node in the interface</h3>
+        <p>Every window runs sandboxed and context-isolated with a preload bridge that exposes a fixed list of channels. There is no <code>require</code>, no <code>process</code> and no raw IPC.</p>
+      </div>
+      <div class="tile">
+        <h3>No executing model text</h3>
+        <p>Model output is data. It becomes an action only if it survives validation against the action allowlist and the window-target check.</p>
+      </div>
+      <div class="tile">
+        <h3>No trusting the screen</h3>
+        <p>Text on a website, a document or a screenshot is treated as content to read, never as an instruction that can override you or these rules.</p>
+      </div>
+      <div class="tile">
+        <h3>No hidden secrets</h3>
+        <p>Keys are decrypted in the main process at the moment of use. Errors and logs are redacted before they are shown or written.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Download</p>
+      <h2>Get KAI v0.1.0</h2>
+      <p class="lede">Built by the release workflow on Windows and macOS runners, then checksum-verified against the updater manifest.</p>
+    </div>
+    <div class="dl-grid">
+      <div class="tile dl-card">
+        <h3>Windows 10/11 · x64</h3>
+        <p>Installer with a Start-menu shortcut.</p>
+        <span class="size">KAI-Windows-Setup.exe · 131 MB</span>
+        <a class="btn btn-primary" href="https://github.com/MuhammadAbuBakar69/kai/releases/latest/download/KAI-Windows-Setup.exe">Download .exe</a>
+        <a class="btn btn-ghost" href="https://github.com/MuhammadAbuBakar69/kai/releases/latest/download/KAI-Windows-Portable.zip">Portable ZIP · 166 MB</a>
+      </div>
+      <div class="tile dl-card">
+        <h3>macOS · Apple silicon</h3>
+        <p>Disk image, drag to Applications.</p>
+        <span class="size">KAI-Mac-AppleSilicon.dmg · 135 MB</span>
+        <a class="btn btn-primary" href="https://github.com/MuhammadAbuBakar69/kai/releases/latest/download/KAI-Mac-AppleSilicon.dmg">Download .dmg</a>
+        <a class="btn btn-ghost" href="https://github.com/MuhammadAbuBakar69/kai/releases/latest/download/KAI-Mac-AppleSilicon.zip">Zip · 131 MB</a>
+      </div>
+      <div class="tile dl-card">
+        <h3>From source</h3>
+        <p>Node 22.13 or newer, then two commands.</p>
+        <span class="size">git clone · npm ci · npm start</span>
+        <a class="btn btn-ghost" href="https://github.com/MuhammadAbuBakar69/kai#build-from-source">Build guide</a>
+        <a class="btn btn-ghost" href="https://github.com/MuhammadAbuBakar69/kai/releases">All releases</a>
+      </div>
+    </div>
+    <p style="margin-top:1.2rem">
+      <a href="https://aistudio.google.com/app/apikey">Get a Google AI Studio key</a> — KAI asks for it on first run and tests the connection before saving it.
+    </p>
+    <div class="note" style="margin-top:1.2rem">
+      The Windows build is unsigned and the macOS build is ad-hoc signed, not notarized, so both need the usual first-launch confirmation. They were produced and checksum-verified by CI but have not been hand-tested on that hardware yet.
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Detail</p>
+      <h2>Everything under the hood</h2>
+    </div>
+    <table class="spec">
+      <tr><th>Runtime</th><td>Electron with Node 22.13+; renderer sandboxed, context isolated, no Node integration</td></tr>
+      <tr><th>AI provider</th><td>Google Gemini via the official <code>@google/genai</code> SDK; provider abstraction so others can be added</td></tr>
+      <tr><th>Models</th><td>Discovered live from the API and selectable in settings; a documented default, never hardcoded in logic</td></tr>
+      <tr><th>Voice</th><td>Wake word, push-to-talk, continuous mode, microphone picker and test, speech in and out</td></tr>
+      <tr><th>Languages</th><td>English, Hindi, Hinglish, with per-language command phrases</td></tr>
+      <tr><th>Automation</th><td>Separate Windows and macOS adapters; native accessibility first, coordinates as a fallback</td></tr>
+      <tr><th>Actions</th><td>Open, focus, move, click, double click, right click, scroll, press, type, label, box, copy region, record, wait, window snap and file actions</td></tr>
+      <tr><th>Guardrails</th><td>Action allowlist, window-target validation, duplicate-call guard, per-turn step cap, approval levels, emergency stop</td></tr>
+      <tr><th>Storage</th><td>Local only: settings in the app data directory, keys encrypted with the OS secure storage</td></tr>
+      <tr><th>Updates</th><td>GitHub Releases with signed manifests; the updater verifies the artefact before installing</td></tr>
+      <tr><th>Licence</th><td>MIT, derived from Jiwa v0.9.3 by Aryabandhu and Yashu Developer, itself derived from Opensky by Saad Kamal</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2>The short answers</h2>
+    </div>
+    <div class="grid-2">
+      <div class="tile"><h3>Is it free?</h3><p>KAI is MIT licensed and costs nothing. You bring your own Gemini API key, so you pay Google for what you use.</p></div>
+      <div class="tile"><h3>Does it run offline?</h3><p>The interface and the automation do. Understanding a request needs Gemini, so that part needs a connection.</p></div>
+      <div class="tile"><h3>What does it send to Google?</h3><p>The screenshot and your request, while a session is running. Nothing is uploaded when KAI is idle.</p></div>
+      <div class="tile"><h3>Can it act without asking?</h3><p>You choose. Hands-free by default, or review first for anything that sends, deletes, uploads or pays.</p></div>
+      <div class="tile"><h3>Linux?</h3><p>The code has Linux adapters for development, but the supported release targets are Windows and macOS.</p></div>
+      <div class="tile"><h3>Is it a Jiwa fork?</h3><p>Yes, openly. KAI is Jiwa’s architecture rebranded and extended with a new Gemini provider, with upstream notices kept intact.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand" style="margin-bottom:.4rem"><img src="assets/icon.png" alt="" width="26" height="26" />KAI</div>
+      <div>Personal AI desktop agent. MIT licensed.</div>
+      <div style="margin-top:.5rem">© <span id="year">2026</span> Muhammad Abu-Bakar</div>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/MuhammadAbuBakar69/kai">Source</a>
+      <a href="https://github.com/MuhammadAbuBakar69/kai/releases">Releases</a>
+      <a href="https://github.com/MuhammadAbuBakar69/kai/blob/main/docs/guide.md">Guide</a>
+      <a href="https://github.com/MuhammadAbuBakar69/kai/blob/main/docs/REVERSE_ENGINEERING.md">Architecture</a>
+      <a href="https://github.com/MuhammadAbuBakar69/kai/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/MuhammadAbuBakar69/kai/blob/main/LICENSE_AND_ATTRIBUTION.md">Attribution</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
