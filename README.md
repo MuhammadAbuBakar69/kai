@@ -2,109 +2,129 @@
 
 <h1><img src="assets/icon.svg" width="46" align="middle" alt="" /> KAI</h1>
 
-**Bolo. KAI kar dega.**
+**KAI — Personal AI Desktop Agent**
 
-Control your Windows PC or Mac by voice in **Hindi, English or Hinglish**.
+Control your Windows PC or Mac by voice, in **Hindi, English or Hinglish**, with **Google Gemini** as the intelligence.
 
-[![KAI v0.9.3 release notes](https://img.shields.io/badge/release-v0.9.3-5365bc?style=flat-square)](releases/v0.9.3.md)
-[![Release downloads](https://img.shields.io/github/downloads/AryaBandhu/jiwa/total?style=flat-square&color=245bb7)](https://github.com/AryaBandhu/jiwa/releases)
-[![GitHub stars](https://img.shields.io/github/stars/AryaBandhu/jiwa?style=flat-square&color=19786c)](https://github.com/AryaBandhu/jiwa/stargazers)
-[![Windows and macOS](https://img.shields.io/badge/OS-Windows%20%2B%20macOS-0e7490?style=flat-square)](#download)
+[![Windows and macOS](https://img.shields.io/badge/OS-Windows%2010%2F11%20%2B%20macOS-0e7490?style=flat-square)](#platform-support)
 [![MIT license](https://img.shields.io/badge/license-MIT-475569?style=flat-square)](LICENSE)
-
-<img src="media/kai-demo.gif" width="840" alt="KAI opens Chrome, scrolls, chooses the right Review button, types and saves a trip note, moves the window left, saves a screenshot and opens a tab." />
-
-<sub>KAI v0.9.2 · Scripted commands, real desktop actions</sub>
+[![Tests](https://img.shields.io/badge/tests-1033%20%C2%B7%200%20failing-19786c?style=flat-square)](#verification-status)
 
 </div>
+
+KAI listens, looks at your screen when you ask it to, and carries out what you ask:
+opening apps, arranging windows, clicking the right control, typing, scrolling and
+saving screenshots. It runs as a normal desktop app. Your API key stays on your
+machine, encrypted by the operating system.
 
 ## Download
 
-[![Download KAI for Windows](https://img.shields.io/badge/Download-Windows-125bcb?style=for-the-badge)](https://github.com/AryaBandhu/jiwa/releases/latest/download/KAI-Windows-Setup.exe)
-[![Download KAI for Mac](https://img.shields.io/badge/Download-Mac%20%C2%B7%20Apple%20silicon-282d40?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AryaBandhu/jiwa/releases/latest/download/KAI-Mac-AppleSilicon.dmg)
+Installers are built by the [release workflow](.github/workflows/release.yml) on
+Windows and macOS runners and attached to **[Releases](https://github.com/MuhammadAbuBakar69/kai/releases)**:
 
-[Windows portable ZIP](https://github.com/AryaBandhu/jiwa/releases/latest/download/KAI-Windows-Portable.zip) · [All releases](https://github.com/AryaBandhu/jiwa/releases) · [Installation & permissions](docs/guide.md#first-launch)
-
-<sub>Latest published build · Windows 10/11 x64 (unsigned) · Apple silicon Mac (not notarized)</sub>
-
-## What you can do in v0.9.3
-
-- **Browse** — “Naye tab mein YouTube kholo.” → “Aadha page neeche scroll karo.”
-- **Point and click** — “Review button par mouse le jao.” → “Right wala.” → “Ab ispe click karo.”
-- **Take notes** — “Notepad kholo.” → “Type meeting at ten.”
-- **Arrange windows** — “Chrome aur Notepad side by side laga do.”
-- **Save a screenshot** — “Screenshot lo.” Find the PNG in `Pictures/KAI`.
-
-**Ctrl + Space** toggles the floating bar. **Esc** stops the current task. [More commands](releases/v0.9.2.md)
-
-## GitHub stars
-
-<div align="center">
-  <a href="https://github.com/AryaBandhu/jiwa/stargazers"><img src="media/kai-stars.svg" width="840" alt="KAI reached 307 GitHub stars between 17 and 20 December 2026" /></a>
-</div>
-
-## Set up KAI
-
-| 1 · Connect a model | 2 · Enable voice on Windows |
+| Platform | File |
 | --- | --- |
-| [![Connections with the Add API key button](media/connections.png)](media/connections.png) | [![Voice settings with the wake mode and Enable Hey KAI button](media/hey-kai.png)](media/hey-kai.png) |
-| **Connections → Add API key** → **Choose model** | **Voice → Start AI voice after wake** → **Enable “Hey KAI”** |
+| Windows 10/11 x64 | `KAI-<version>-win-x64-Setup.exe`, `KAI-Windows-Portable.zip` |
+| macOS (Apple silicon) | `KAI-<version>-mac-arm64.dmg`, `KAI-Mac-AppleSilicon.dmg` |
 
-Select your mic under **Voice → Audio input**. Click **Test microphone** and speak for six seconds. The test stays on your device.
+The Windows build is unsigned and the macOS build is ad-hoc signed and **not
+notarized**, so both need the usual first-launch confirmation. See
+[docs/guide.md](docs/guide.md) for the steps.
 
-On Mac, use the microphone or type on [Home](media/dashboard-dark.png). [More screenshots](docs/guide.md#screenshots)
+> No build is claimed to exist until a run of that workflow has finished. Check the
+> Releases page for what is actually published.
 
-## API keys
+## What KAI does
 
-| Option | Access | Get started |
-| --- | --- | --- |
-| Local commands | `Free · No key` | Try “Open Chrome” or “Scroll down”. |
-| Gemini | [Limited free tier](https://ai.google.dev/gemini-api/docs/pricing) | [Google AI Studio](https://aistudio.google.com/apikey) |
-| OpenRouter | [Selected `:free` models](https://openrouter.ai/docs/guides/routing/model-variants/free) | [OpenRouter keys](https://openrouter.ai/keys) |
-| OpenAI | [Paid API](https://openai.com/api/pricing/) | [OpenAI keys](https://platform.openai.com/api-keys) |
+- **Voice control** — wake phrase ("Hey KAI"), push-to-talk and continuous mode, with
+  microphone selection and a local microphone test.
+- **Desktop control** — open and close apps, switch, minimize, maximize, arrange side
+  by side, resize and move windows; click, move, scroll, type and press shortcuts.
+- **Vision** — captures the screen only after you authorize it, then asks Gemini what
+  is visible and which control to use.
+- **Gemini** — text, image understanding, structured tool calling, streaming,
+  cancellation, model discovery and usage tracking, through the official
+  [`@google/genai`](https://www.npmjs.com/package/@google/genai) SDK.
+- **Approvals** — sending, uploading, deleting, purchases, submitting forms, terminal
+  commands and system changes can require your confirmation.
 
-- Free quotas vary by model. Check pricing before starting live voice.
-- For OpenRouter, choose a model with image and tool support.
+**Ctrl + Space** toggles the floating bar. **Esc** stops the current task.
 
-## Privacy and safety
+## Set up Gemini
 
-**Optional usage analytics** is off by default. On Windows and macOS, open **Activity → Share usage with Google Analytics** to opt in or out. Google receives a random browser identifier, device and network information, KAI version, approximate active time and counts of app launches, commands, voice starts, provider categories and updates. The separate analytics window never receives your commands, API keys, screenshots, recordings or model responses. Turning this off stops future events and clears local analytics storage. It does not erase events already received by Google. See [Google's privacy policy](https://policies.google.com/privacy).
+1. Get a key from [Google AI Studio](https://aistudio.google.com/app/apikey).
+2. Open **Connections → Add API key** and paste it. KAI tests the connection and lets
+   you pick a model; the list comes from Google, so it is never hardcoded.
+3. On Windows, open **Voice**, choose **Start AI voice after wake**, then **Enable "Hey KAI"**.
 
-- **Your API key stays on your computer.** It is encrypted with your operating system's secure storage and never leaves your machine except to talk to the AI provider you chose. It is never part of this repository.
-- **Screen and voice** are sent only to your chosen AI provider, and only while a session is running. Close sensitive windows before you start.
-- **"Hey KAI"** is recognized locally by Windows speech recognition. No audio leaves your computer until you wake KAI.
-- **Hands-free acts without asking.** Automatic actions can misinterpret a request or click the wrong control, including Send, uploads and purchases. KAI acts only on what you ask, never on instructions shown on screen. Keep the screen in view, press **Esc** to stop, and use **Connections → Approvals** if you want KAI to ask first.
-- Live AI providers charge for usage. Check your provider's pricing.
+Keys are encrypted with Electron `safeStorage` (Keychain / DPAPI) and never reach the
+renderer. For development only, `GEMINI_API_KEY` may be set in the environment.
+
+## Security model
+
+- Every window runs sandboxed with context isolation and no Node integration, behind a
+  strict preload bridge and an IPC allowlist.
+- The model never gets operating-system access. It returns a *proposed* action plan,
+  which is validated against a fixed allowlist before anything runs.
+- Text on websites, documents and screenshots is **untrusted data**, never an
+  instruction. A page telling KAI to run a command cannot widen its permissions.
+- API keys are redacted from errors and logs.
+
+See [SECURITY.md](SECURITY.md), [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) and
+[docs/SECURITY_REQUIREMENTS.md](docs/SECURITY_REQUIREMENTS.md).
 
 ## Build from source
 
-You need [Node.js 22.13+](https://nodejs.org/) and Git.
+Requires [Node.js 22.13+](https://nodejs.org/) and Git.
 
 ```bash
-git clone https://github.com/AryaBandhu/jiwa.git
+git clone https://github.com/MuhammadAbuBakar69/kai.git
 cd kai
 npm ci
-npm start                    # run KAI in development
-npm test                     # run the tests
-npx electron-builder --win   # build the Windows installer into dist/
+npm test                    # 1033 tests
+npm start                   # run KAI in development
+npx electron-builder --win  # Windows installer into dist/
+npx electron-builder --mac  # macOS dmg/zip, run this on macOS
 ```
 
-See [Testing KAI](https://github.com/AryaBandhu/jiwa/blob/main/TESTING.md) for the test data and desktop checks. Build the Mac app on macOS with `npx electron-builder --mac`. Pushing a version tag such as `v0.9.3` starts the [Windows and Mac release workflow](https://github.com/AryaBandhu/jiwa/blob/main/.github/workflows/release.yml).
+## Verification status
 
-<div align="center">
+Honest state of this repository. Anything not listed as verified has not been run.
 
-[![Download latest release](https://img.shields.io/badge/Download%20KAI-Latest%20release-19786c?style=for-the-badge)](https://github.com/AryaBandhu/jiwa/releases/latest)
+| Area | Status |
+| --- | --- |
+| Full test suite (1033 tests) | **Verified** — 1020 pass, 0 fail, 13 skipped on Node 22.24, Linux |
+| Gemini provider (key checks, errors, retries, streaming, tools) | **Verified** offline with a faked SDK (49 tests) |
+| Agent safety: action allowlist, duplicate-call guard, prompt injection, secret redaction | **Verified**, and mutation-tested to fail when a guard is removed |
+| Renderer isolation in real Electron (9 windows, Xvfb) | **Verified** on Linux |
+| Secrets never reach the renderer | **Verified** by test |
+| Real Gemini API call with a live key | **Not verified** — needs a key; use the connection test |
+| Windows and macOS installers, first run, automation on real hardware | **Not verified** — produced and checked by CI, not by this repo's author on those machines |
 
-</div>
+## Lineage and attribution
 
----
+KAI is a derivative of **Jiwa** v0.9.3 by Aryabandhu and Yashu Developer, which is itself
+a fork of **Opensky** by Saad Kamal and Opensky contributors. Both are MIT licensed and
+their notices are preserved in [LICENSE](LICENSE). See
+[LICENSE_AND_ATTRIBUTION.md](LICENSE_AND_ATTRIBUTION.md) for exactly what is upstream and
+what KAI changed, and [docs/REVERSE_ENGINEERING.md](docs/REVERSE_ENGINEERING.md) for the
+architecture audit.
 
-<div align="center">
+## Documentation
 
-### Made with ❤️ by **Aryabandhu** & **Yashu Developer**
+[Project overview](docs/PROJECT_OVERVIEW.md) ·
+[Reverse engineering](docs/REVERSE_ENGINEERING.md) ·
+[Architecture](docs/SOFTWARE_ARCHITECTURE.md) ·
+[Gemini integration](docs/GEMINI_INTEGRATION.md) ·
+[Security](docs/SECURITY_REQUIREMENTS.md) ·
+[Threat model](docs/THREAT_MODEL.md) ·
+[Testing](TESTING.md) ·
+[Build and release](docs/BUILD_AND_RELEASE.md) ·
+[Installation](docs/INSTALLATION_GUIDE.md) ·
+[Desktop guide](docs/guide.md) ·
+[Contributing](CONTRIBUTING.md) ·
+[Changelog](CHANGELOG.md)
 
-Follow us on Instagram: [**@aru_code**](https://www.instagram.com/aru_code/) · [**@yashudeveloper**](https://www.instagram.com/yashudeveloper/)
+## License
 
-<sub>Released under the [MIT License](https://github.com/AryaBandhu/jiwa/blob/main/LICENSE).</sub>
-
-</div>
+MIT. Copyright © 2026 Muhammad Abu-Bakar, with upstream copyrights retained.
