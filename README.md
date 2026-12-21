@@ -19,20 +19,20 @@ machine, encrypted by the operating system.
 
 ## Download
 
-Installers are built by the [release workflow](.github/workflows/release.yml) on
-Windows and macOS runners and attached to **[Releases](https://github.com/MuhammadAbuBakar69/kai/releases)**:
+**[Latest release](https://github.com/MuhammadAbuBakar69/kai/releases/latest)** — v0.1.0, built by CI on Windows and macOS runners.
 
-| Platform | File |
-| --- | --- |
-| Windows 10/11 x64 | `KAI-<version>-win-x64-Setup.exe`, `KAI-Windows-Portable.zip` |
-| macOS (Apple silicon) | `KAI-<version>-mac-arm64.dmg`, `KAI-Mac-AppleSilicon.dmg` |
+| Platform | Installer | Portable |
+| --- | --- | --- |
+| Windows 10/11 x64 | [KAI-Windows-Setup.exe](https://github.com/MuhammadAbuBakar69/kai/releases/latest/download/KAI-Windows-Setup.exe) (131 MB) | [KAI-Windows-Portable.zip](https://github.com/MuhammadAbuBakar69/kai/releases/latest/download/KAI-Windows-Portable.zip) (166 MB) |
+| macOS Apple silicon | [KAI-Mac-AppleSilicon.dmg](https://github.com/MuhammadAbuBakar69/kai/releases/latest/download/KAI-Mac-AppleSilicon.dmg) (135 MB) | [KAI-<version>-mac-arm64.zip](https://github.com/MuhammadAbuBakar69/kai/releases) (131 MB) |
 
-The Windows build is unsigned and the macOS build is ad-hoc signed and **not
+The Windows build is **unsigned** and the macOS build is ad-hoc signed and **not
 notarized**, so both need the usual first-launch confirmation. See
 [docs/guide.md](docs/guide.md) for the steps.
 
-> No build is claimed to exist until a run of that workflow has finished. Check the
-> Releases page for what is actually published.
+These installers were produced and checksum-verified by the release workflow. They have
+**not** been hand-tested on Windows or macOS hardware by the maintainer; see
+[Verification status](#verification-status).
 
 ## What KAI does
 
@@ -99,7 +99,8 @@ Honest state of this repository. Anything not listed as verified has not been ru
 | Renderer isolation in real Electron (9 windows, Xvfb) | **Verified** on Linux |
 | Secrets never reach the renderer | **Verified** by test |
 | Real Gemini API call with a live key | **Not verified** — needs a key; use the connection test |
-| Windows and macOS installers, first run, automation on real hardware | **Not verified** — produced and checked by CI, not by this repo's author on those machines |
+| Windows and macOS installers built | **Verified** — v0.1.0 published by CI: Setup.exe, portable ZIP, dmg and zip; manifest checksums re-verified |
+| First run, automation and permissions on real Windows/macOS hardware | **Not verified** — no such machine was used; CI only builds and checksums the artefacts |
 
 ## Lineage and attribution
 

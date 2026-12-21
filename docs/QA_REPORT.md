@@ -65,7 +65,7 @@ npm audit signatures
 | A live Gemini call with a real key | No key is available in this environment; all provider tests use a faked SDK | Paste a key in **Connections**, press **Test connection** |
 | Windows app launch, window management, keyboard/mouse automation | No Windows machine or runner was available | Run the `scripts/check-*.js` desktop checks on Windows (`TESTING.md`) |
 | macOS launch, Accessibility permission, automation | No macOS machine or runner was available | Run `npx electron-builder --mac` and the checks on macOS |
-| Installer / portable zip / dmg / zip artefacts | Produced only by the GitHub Actions runners | Trigger the release workflow and inspect the assets |
+| Installer / portable zip / dmg / zip artefacts | ~~Produced only by the GitHub Actions runners~~ **Now built:** v0.1.0 published by CI (Setup.exe 131 MB, portable ZIP 166 MB, dmg 135 MB, zip 131 MB), manifest checksums verified | Inspect the release assets |
 | First-run wizard end to end | Needs the real main process and a key | Install a build and walk the wizard |
 | Wake word on Windows | Requires `System.Speech` on Windows | **Voice → Enable "Hey KAI"** |
 | Long-run resource usage on a 16 GB laptop | No such hardware here | Measure idle and active memory |
@@ -84,7 +84,11 @@ npm audit signatures
    pinned test fixture paths deliberately keep the Opensky names.
 5. **macOS Intel** is not built. Only Apple silicon is targeted.
 
-## 7. Verdict
+## 7. Release build (added after the first tag)
+
+Run `50877730847`: `release`, `windows`, `mac` and `publish` all succeeded. The draft-until-verified gate undrafted v0.1.0 only after every expected asset was present and non-empty. Two CI faults were found and fixed: a flaky `hdiutil` eject during dmgbuild (now retried), and `latest-mac.yml` describing the dmg instead of the zip (zip is now built last).
+
+## 8. Verdict
 
 The rebrand, the Gemini provider, the safety layer and the test suite are verified on
 Linux. The application is **not** yet verified on Windows or macOS hardware, and no
