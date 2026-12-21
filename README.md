@@ -26,6 +26,11 @@ machine, encrypted by the operating system.
 | Windows 10/11 x64 | [KAI-Windows-Setup.exe](https://github.com/MuhammadAbuBakar69/kai/releases/latest/download/KAI-Windows-Setup.exe) (131 MB) | [KAI-Windows-Portable.zip](https://github.com/MuhammadAbuBakar69/kai/releases/latest/download/KAI-Windows-Portable.zip) (166 MB) |
 | macOS Apple silicon | [KAI-Mac-AppleSilicon.dmg](https://github.com/MuhammadAbuBakar69/kai/releases/latest/download/KAI-Mac-AppleSilicon.dmg) (135 MB) | [KAI-<version>-mac-arm64.zip](https://github.com/MuhammadAbuBakar69/kai/releases) (131 MB) |
 
+Exact asset names in the release: `KAI-<version>-win-x64-Setup.exe`,
+`KAI-<version>-win-x64.zip`, `KAI-<version>-mac-arm64.dmg`, `KAI-<version>-mac-arm64.zip`,
+plus the friendly copies `KAI-Windows-Setup.exe`, `KAI-Windows-Portable.zip` and
+`KAI-Mac-AppleSilicon.dmg`. `<version>` is the release version, currently `0.1.0`.
+
 The Windows build is **unsigned** and the macOS build is ad-hoc signed and **not
 notarized**, so both need the usual first-launch confirmation. See
 [docs/guide.md](docs/guide.md) for the steps.
