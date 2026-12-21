@@ -73,6 +73,8 @@ const { WhisperServer } = require("./whisper");
 const { Subscription, Server } = require("./codex");
 const { OpenRouter, OpenRouterText, catalog } = require("./openrouter");
 const { OpenAI, Google } = require("./openai");
+const { GeminiAgent } = require("./gemini-agent");
+const { gemini: geminiProvider } = require("./gemini-sdk");
 const { TrustedRouter, trustedRouterModels } = require("./trustedrouter");
 const {
   takeProviderEnvironment,
@@ -1022,6 +1024,8 @@ handle("models", async () => {
     openrouter: async () => (routerList = await catalog()),
     trustedrouter: trustedRouterModels,
     vercel: gatewayModels,
+    google: async () =>
+      geminiProvider.listModels(readKey("google", config, safeStorage, providerEnv)),
     deepseek: async () =>
       deepseekModels(readKey("deepseek", config, safeStorage, providerEnv)),
     chatgpt: () => account(false),
@@ -3180,7 +3184,7 @@ function connect(voiceSession = false) {
   const Client = {
     chatgpt: Subscription,
     openai: OpenAI,
-    google: Google,
+    google: GeminiAgent,
     api: Live,
     gemini: Gemini,
     routerlive: Gemini,

@@ -27,9 +27,30 @@ class Refused extends Error {
     Object.assign(this, { text, values });
   }
 }
+// Maps the SDK provider's stable result codes onto the existing refusal texts.
+async function checkGoogleKey(model, key, values) {
+  const { gemini } = require("./gemini-sdk");
+  const { codes } = require("./ai-provider");
+  const result = await gemini.testConnection({ key, model });
+  if (result.ok) return;
+  const text = {
+    [codes.NO_KEY]: "{service} didn’t accept this key. Copy the whole key and try again.",
+    [codes.BAD_KEY]: "{service} didn’t accept this key. Copy the whole key and try again.",
+    [codes.BAD_MODEL]: "This key can’t use that model. Choose another one.",
+    [codes.QUOTA]: "{service} accepted the key, but the account is out of credit or over its limit.",
+    [codes.RATE_LIMITED]: "{service} accepted the key, but the account is out of credit or over its limit.",
+    [codes.NETWORK]: "Couldn’t reach {service}. Check your internet connection, then try again.",
+    [codes.TIMEOUT]: "Couldn’t reach {service}. Check your internet connection, then try again.",
+    [codes.SERVER]: "{service} isn’t answering. Try again soon.",
+  }[result.code] || "{service} isn’t answering. Try again soon.";
+  throw new Refused(text, values);
+}
+
 async function checkKey(id, model, key, request = fetch) {
   const service = serviceName(id);
   const values = { service };
+  // Google keys are proven through the official SDK, never a hand-built request.
+  if (id === "google" && request === fetch) return checkGoogleKey(model, key, values);
   // TrustedRouter lists its models to anyone, so only a real request can tell.
   const [url, header] = checks[id]?.(encodeURIComponent(model)) || [
     "https://api.trustedrouter.com/v1/chat/completions",

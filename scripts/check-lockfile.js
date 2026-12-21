@@ -41,7 +41,12 @@ function checkLockfile(manifest, lock) {
 
     // Koffi declares a native build fallback. CI uses its prebuilt optional
     // packages and skips all install scripts, including this one.
-    if (pkg.hasInstallScript && path !== "node_modules/koffi")
+    // protobufjs (a dependency of @google/genai) has a postinstall that only
+    // prints a version-scheme warning to stderr. It reads two package.json files,
+    // makes no network calls and writes nothing. Reviewed for KAI; the exception
+    // is pinned to this exact path, so any other new hook still fails.
+    const reviewed = new Set(["node_modules/koffi", "node_modules/protobufjs"]);
+    if (pkg.hasInstallScript && !reviewed.has(path))
       throw Error("Review the new dependency install hook: " + path);
   }
 }

@@ -150,6 +150,7 @@
     "prettier": "^3.10.3"
   },
   "dependencies": {
+    "@google/genai": "3.12.0",
     "@tesseract.js-data/eng": "1.0.0",
     "electron-updater": "6.8.11",
     "koffi": "^3.5.0",
