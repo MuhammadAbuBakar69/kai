@@ -42,7 +42,7 @@ async function read(source, query, signal, request) {
     redirect: "error",
     credentials: "omit",
     headers: {
-      "User-Agent": "KAIDesktop/0.9 (https://github.com/AryaBandhu/jiwa)",
+      "User-Agent": "KAIDesktop/1.0 (https://github.com/MuhammadAbuBakar69/kai)",
     },
   });
   if (!res.ok) throw Error("Source unavailable");

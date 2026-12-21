@@ -1,10 +1,14 @@
 {
   "name": "kai",
   "productName": "KAI",
-  "version": "0.9.3",
+  "version": "0.1.0",
   "private": true,
-  "description": "Voice assistant for Windows and macOS in Hindi, English and Hinglish",
-  "author": "Aryabandhu and Yashu Developer",
+  "description": "KAI — Personal AI Desktop Agent. Voice-controlled desktop assistant for Windows and macOS in Hindi, English and Hinglish, powered by Google Gemini.",
+  "author": {
+    "name": "Muhammad Abu-Bakar",
+    "email": "md.bakar2006@gmail.com",
+    "url": "https://withabubakar.netlify.app/"
+  },
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
@@ -47,7 +51,7 @@
     "npmRebuild": false,
     "publish": {
       "provider": "github",
-      "owner": "AryaBandhu",
+      "owner": "MuhammadAbuBakar69",
       "repo": "kai",
       "releaseType": "release"
     },
@@ -63,7 +67,8 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "KAI listens while voice control is active."
+        "NSMicrophoneUsageDescription": "KAI listens for your wake phrase and commands while voice control is active.",
+        "NSScreenCaptureDescription": "KAI captures your screen only after you authorize it, so it can describe and act on what is visible."
       },
       "files": [
         "app/**",
@@ -71,7 +76,8 @@
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/@koromix/koffi-win32-*/**",
         "!node_modules/@koromix/koffi-linux-*/**"
-      ]
+      ],
+      "category": "public.app-category.productivity"
     },
     "win": {
       "target": [
@@ -116,7 +122,8 @@
     },
     "artifactName": "KAI-${version}-${os}-${arch}.${ext}",
     "extraResources": [
-      "LICENSE"
+      "LICENSE",
+      "LICENSE_AND_ATTRIBUTION.md"
     ],
     "compression": "normal",
     "toolsets": {
@@ -130,7 +137,8 @@
       "shortcutName": "KAI",
       "uninstallDisplayName": "KAI"
     },
-    "productName": "KAI"
+    "productName": "KAI",
+    "copyright": "Copyright © 2026 Muhammad Abu-Bakar. Portions © 2026 Aryabandhu and Yashu Developer; © 2026 Saad Kamal and Opensky contributors. MIT."
   },
   "devDependencies": {
     "@electron/asar": "4.3.4",
@@ -151,11 +159,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AryaBandhu/jiwa.git"
+    "url": "git+https://github.com/MuhammadAbuBakar69/kai.git"
   },
-  "homepage": "https://github.com/AryaBandhu/jiwa",
+  "homepage": "https://github.com/MuhammadAbuBakar69/kai",
   "bugs": {
-    "url": "https://github.com/AryaBandhu/jiwa/issues"
+    "url": "https://github.com/MuhammadAbuBakar69/kai/issues"
   },
   "engines": {
     "node": ">=22.13.0"
@@ -165,5 +173,17 @@
     "tar": "8.1.8",
     "minimatch@>=7": "11.0.13",
     "semver@7": "7.8.6"
-  }
+  },
+  "contributors": [
+    {
+      "name": "Aryabandhu and Yashu Developer",
+      "url": "https://github.com/AryaBandhu/jiwa",
+      "note": "Original Jiwa (MIT)"
+    },
+    {
+      "name": "Saad Kamal and Opensky contributors",
+      "url": "https://github.com/saadkamal/opensky",
+      "note": "Original Opensky (MIT)"
+    }
+  ]
 }
