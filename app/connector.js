@@ -1,5 +1,5 @@
 // ChatGPT sign-in goes through Codex, a program from OpenAI. People without it
-// shouldn't need a terminal, so Opensky can fetch the pinned release itself.
+// shouldn't need a terminal, so KAI can fetch the pinned release itself.
 // Only the signed program is taken out of OpenAI's package.
 const fs = require("node:fs");
 const path = require("node:path");
@@ -33,7 +33,7 @@ const builds = {
 };
 const exe = process.platform === "win32" ? ".exe" : "";
 const program = "codex" + exe;
-// Codex runs every tool call, Jiwa's desktop function included, through
+// Codex runs every tool call, KAI's desktop function included, through
 // this helper. It must sit next to the program, or no tool call works.
 const host = "codex-code-mode-host" + exe;
 let folder = "";

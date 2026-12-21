@@ -7,7 +7,9 @@ ROOT = pathlib.Path(".")
 SCAN = ["app", "scripts", "test", "docs", "packaging", ".github", "package.json",
         "README.md", "SECURITY.md", "TESTING.md", "ANALYTICS.md", "releases"]
 EXT = {".js", ".json", ".html", ".css", ".md", ".yml", ".yaml", ".ps1", ".py", ".svg", ".plist", ".txt"}
-SKIP_FILES = {"package-lock.json", "LICENSE", "LICENSE_AND_ATTRIBUTION.md"}
+SKIP_FILES = {"package-lock.json", "LICENSE", "LICENSE_AND_ATTRIBUTION.md", "language-guides.test.js", "reference-data.js"}
+# Paths inside the pinned upstream Opensky snapshot keep their original names.
+PINNED = [r"docs/demo/opensky\.gif", r"packaging/omarchy/opensky\.lua", r"opensky\.gif", r"opensky\.lua"]
 
 # Upstream references that MUST survive (attribution + provenance).
 PROTECT = [
@@ -19,7 +21,7 @@ PROTECT = [
     r"Saad Kamal and Opensky contributors",
     r"opensky-review",
     r"@aru_code", r"@yashudeveloper",
-]
+] + PINNED
 prot_re = re.compile("|".join(PROTECT))
 
 # Ordered, case-aware replacements for product branding.

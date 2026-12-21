@@ -93,7 +93,7 @@ class Setup {
       fullscreenable: false,
       hasShadow: mac,
       show: false,
-      title: "Opensky",
+      title: "KAI",
       webPreferences: {
         preload: path.join(__dirname, "setup-preload.js"),
         sandbox: true,
@@ -222,7 +222,7 @@ class Setup {
     this.stopListening();
   }
 
-  /* Dragging Opensky into a list in System Settings. macOS decides. Opensky
+  /* Dragging KAI into a list in System Settings. macOS decides. KAI
      only watches whether the permission changed. */
   bundle() {
     const program = app.getPath("exe");

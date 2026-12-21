@@ -19,7 +19,7 @@ for (const [platform, key] of [
     llama: [program(platform), "LICENSE"],
   };
   test(`${key} packages only the expected speech and model files`, (t) => {
-    const root = fs.mkdtempSync(join(tmpdir(), "opensky-programs-"));
+    const root = fs.mkdtempSync(join(tmpdir(), "kai-programs-"));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const check = () => verifyPrograms(root, platform, digest);
     for (const [name, expected] of Object.entries(folders)) {
@@ -45,7 +45,7 @@ for (const [platform, key] of [
     assert.throws(check, /does not match its checksum/);
   });
   test(`${key} copies nothing else from the build folders`, () => {
-    // Jiwa releases ship without the bundled servers. Any that come back
+    // KAI releases ship without the bundled servers. Any that come back
     // must still copy only their own files.
     for (const { to, filter } of build[key].extraResources ?? [])
       assert.deepEqual([...filter].sort(), [...folders[to]].sort());

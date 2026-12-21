@@ -39,7 +39,7 @@ ipcRenderer.once("proposal", async (_, data) => {
       if (data.marker) frame(image, data.marker);
       else image.className = "whole";
     } catch {
-      ipcRenderer.send("opensky:review", false);
+      ipcRenderer.send("kai:review", false);
       return;
     }
   }
@@ -50,7 +50,7 @@ ipcRenderer.once("proposal", async (_, data) => {
     text.onscroll = null;
     get("allow").disabled = false;
     get("how").textContent = data.how || "";
-    ipcRenderer.send("opensky:read");
+    ipcRenderer.send("kai:read");
   };
   for (const [id, answer] of [
     ["allow", true],
@@ -58,10 +58,10 @@ ipcRenderer.once("proposal", async (_, data) => {
     ["stop", "stop"],
   ])
     get(id).onclick = (event) => {
-      if (event.isTrusted) ipcRenderer.send("opensky:review", answer);
+      if (event.isTrusted) ipcRenderer.send("kai:review", answer);
     };
   ipcRenderer.send(
-    "opensky:painted",
+    "kai:painted",
     Math.ceil(document.querySelector("main").getBoundingClientRect().height),
   );
   text.onscroll = read;

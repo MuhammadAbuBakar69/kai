@@ -19,7 +19,7 @@ const { takeProviderEnvironment } = require("./providers");
 const { connectorPath, connectorReady } = require("./connector");
 
 function command() {
-  // Jiwa's own copy counts only with its tool helper. Without it, the
+  // KAI's own copy counts only with its tool helper. Without it, the
   // sign-in step fetches the package again.
   if (connectorReady()) return [connectorPath(), []];
   const win = process.platform === "win32";
@@ -48,7 +48,7 @@ function command() {
     if (win && existsSync(js)) return ["node.exe", [js]];
   }
   throw Error(
-    "Sign in with ChatGPT in Settings first. Opensky adds the Codex CLI for you.",
+    "Sign in with ChatGPT in Settings first. KAI adds the Codex CLI for you.",
   );
 }
 
@@ -138,8 +138,8 @@ class Server {
   async account() {
     await this.request("initialize", {
       clientInfo: {
-        name: "opensky",
-        title: "Opensky",
+        name: "kai",
+        title: "KAI",
         version: require("../package.json").version,
       },
       capabilities: { experimentalApi: true },
@@ -229,7 +229,7 @@ class Subscription {
   }
   async start() {
     if (!(await this.server.account()))
-      throw Error("Sign in with ChatGPT in Jiwa Settings.");
+      throw Error("Sign in with ChatGPT in KAI Settings.");
     const { data } = await this.server.request("model/list");
     const models = require("./providers").codexModels(data);
     if (this.closed) return;

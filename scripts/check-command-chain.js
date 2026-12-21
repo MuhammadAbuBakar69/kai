@@ -7,9 +7,9 @@ const os = require("node:os");
 const assert = require("node:assert/strict");
 const wait = require("node:timers/promises").setTimeout;
 const ffi = require("koffi");
-const folder = fs.mkdtempSync(path.join(os.tmpdir(), "jiwa-chain-"));
+const folder = fs.mkdtempSync(path.join(os.tmpdir(), "kai-chain-"));
 app.setPath("userData", folder);
-fs.writeFileSync(path.join(folder, "jiwa-sound.txt"), "off");
+fs.writeFileSync(path.join(folder, "kai-sound.txt"), "off");
 fs.writeFileSync(
   path.join(folder, "preferences.json"),
   JSON.stringify({
@@ -20,7 +20,7 @@ fs.writeFileSync(
   }),
 );
 for (const key of Object.keys(process.env))
-  if (/API_KEY|^OPENSKY_/.test(key)) delete process.env[key];
+  if (/API_KEY|^KAI_/.test(key)) delete process.env[key];
 process.env.GEMINI_API_KEY = "test-only";
 dialog.showErrorBox = (title, text) => {
   console.error(title, text);
@@ -62,7 +62,7 @@ async function mockWindow(name, title) {
   await win.loadURL(
     "data:text/html," +
       encodeURIComponent(
-        "<title>" + title + "</title><p>Jiwa offline focus test</p>",
+        "<title>" + title + "</title><p>KAI offline focus test</p>",
       ),
   );
   const id = win.getNativeWindowHandle().readBigUInt64LE().toString();
@@ -73,7 +73,7 @@ async function mockWindow(name, title) {
 setTimeout(() => app.exit(2), 90000).unref();
 require("../app/main");
 (async () => {
-  const hub = await until(() => find("jiwa.html"), "dashboard");
+  const hub = await until(() => find("kai.html"), "dashboard");
   const bar = await until(() => find("bar.html"), "bar");
   const emit = bar.webContents.send.bind(bar.webContents);
   bar.webContents.send = (topic, name, value, ...args) => {
@@ -88,10 +88,10 @@ require("../app/main");
       ),
     "controls",
   );
-  const note = await mockWindow("notepad", "Jiwa offline check - Notepad");
+  const note = await mockWindow("notepad", "KAI offline check - Notepad");
   const video = await mockWindow(
     "chrome",
-    "Jiwa offline check - YouTube - Google Chrome",
+    "KAI offline check - YouTube - Google Chrome",
   );
   hub.show();
   hub.focus();

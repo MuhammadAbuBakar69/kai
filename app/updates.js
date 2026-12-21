@@ -53,7 +53,7 @@ function findUpdate(releases, current, platform, arch) {
       ],
     }[platform];
     if (!target) continue;
-    const prefix = "Jiwa-" + version + "-";
+    const prefix = "KAI-" + version + "-";
     const file = prefix + target[0];
     const manual =
       platform === "linux"
@@ -193,7 +193,7 @@ class Updates {
     const response = await this.request(catalog, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "Jiwa-update-check",
+        "User-Agent": "KAI-update-check",
       },
       redirect: "error",
       signal: AbortSignal.timeout(12000),
@@ -223,7 +223,7 @@ class Updates {
       if (!update) {
         if (manual)
           await this.confirm(
-            this.tr("Opensky is up to date"),
+            this.tr("KAI is up to date"),
             this.tr(
               "You’re running {version}. No newer compatible download is available.",
               { version: this.current },
@@ -231,7 +231,7 @@ class Updates {
           );
         return;
       }
-      const available = this.tr("Opensky {version} is available", {
+      const available = this.tr("KAI {version} is available", {
         version: update.version,
       });
       if (!manual) {
@@ -277,12 +277,12 @@ class Updates {
         return await this.confirm(
           this.tr("Update downloaded"),
           this.tr(
-            "Stop what Opensky is doing, then check for updates again to restart.",
+            "Stop what KAI is doing, then check for updates again to restart.",
           ),
         );
       if (
         await this.confirm(
-          this.tr("Opensky {version} is ready", { version: update.version }),
+          this.tr("KAI {version} is ready", { version: update.version }),
           this.tr("It restarts in a few seconds and keeps your settings."),
           "Restart",
         )
@@ -332,7 +332,7 @@ class Updates {
           return;
         }
         this.progress(
-          this.tr("Getting Opensky {version}", { version: this.getting }),
+          this.tr("Getting KAI {version}", { version: this.getting }),
           clamped,
         );
       });
@@ -358,7 +358,7 @@ class Updates {
     const dashboard = this.status?.phase === "downloading";
     if (!dashboard)
       this.progress(
-        this.tr("Getting Opensky {version}", { version: update.version }),
+        this.tr("Getting KAI {version}", { version: update.version }),
         0,
       );
     await engine.downloadUpdate();

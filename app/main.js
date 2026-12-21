@@ -17,13 +17,13 @@ const {
 } = require("electron");
 // The request must survive failed session detection. Exit before registering
 // provider handlers or loading saved auto-listen preferences on any fallback.
-const waylandOnly = process.env.OPENSKY_WAYLAND_LOCAL === "1";
+const waylandOnly = process.env.KAI_WAYLAND_LOCAL === "1";
 const linux = process.platform === "linux";
 const driver = linux ? require("./linux").linux() : require("./native");
 const { wayland } = driver;
 if (waylandOnly && !wayland) {
   console.error(
-    "OPENSKY_WAYLAND_LOCAL requires a niri or Sway Wayland session.",
+    "KAI_WAYLAND_LOCAL requires a niri or Sway Wayland session.",
   );
   return app.exit(1);
 }
@@ -123,12 +123,12 @@ const {
 const { checkOpened, knownWindow, matchesApp } = require("./open-check");
 const { Desktop } = require("./desktop-state");
 const { Journal } = require("./journal");
-// Jiwa's own windows are never in the list.
+// KAI's own windows are never in the list.
 const ownNames = () =>
   [
     process.execPath && path.basename(process.execPath),
     app.getName?.(),
-    "app.jiwa.desktop",
+    "app.kai.desktop",
   ].filter(Boolean);
 let openWindows;
 const desktop = () =>
@@ -210,8 +210,8 @@ const {
 const { language, translate } = require("./i18n");
 let locale = "en";
 const tr = (text, values) =>
-  translate(locale, text, values).replaceAll("Opensky", "Jiwa");
-const jiwa = require("./jiwa");
+  translate(locale, text, values).replaceAll("KAI", "KAI");
+const kai = require("./kai");
 let hub;
 let visibility;
 const provider = () =>
@@ -275,7 +275,7 @@ const shortcuts = new LocalCommands();
 const compositor = Boolean(driver.hypr || driver.gnome);
 if (compositor) app.commandLine.appendSwitch("ozone-platform", "x11");
 // Electron selects Wayland or X11 before running this file. Let the GNOME
-// relaunch pass the original environment to Opensky itself, once.
+// relaunch pass the original environment to KAI itself, once.
 const relaunch =
   driver.gnome &&
   !process.argv.includes("--stop") &&
@@ -295,7 +295,7 @@ let bar,
   live,
   voice = false,
   awaitingMic = false,
-  // When the microphone was muted, or 0. Muted, nothing said leaves Jiwa.
+  // When the microphone was muted, or 0. Muted, nothing said leaves KAI.
   muted = 0,
   busy = false,
   epoch = 0,
@@ -317,10 +317,10 @@ const packagedPrograms = (name) =>
         (mac ? "mac" : "win") + "-" + process.arch,
       );
 function packagedWhisper() {
-  if (linux || process.env.OPENSKY_WHISPER_PORT) return;
+  if (linux || process.env.KAI_WHISPER_PORT) return;
   const server = new WhisperServer(packagedPrograms("whisper"));
   server.incomplete = !server.available();
-  // Jiwa's small installers intentionally omit the optional voice pack.
+  // KAI's small installers intentionally omit the optional voice pack.
   // Keep a damaged pack isolated from external services, but never advertise
   // it as ready. Preserve an explicit local-only choice even when unavailable.
   if (server.incomplete) {
@@ -367,7 +367,7 @@ const ui = (name, data) => {
               "Action unconfirmed · Check the floating bar",
           reply: "Response received",
           notice: island?.available
-            ? "Check Jiwa at the top of the screen"
+            ? "Check KAI at the top of the screen"
             : "Check the floating bar",
           missed: "Try again",
           paused: "Paused for review",
@@ -389,7 +389,7 @@ const status = (text) => {
   doingNow = text;
   ui("status", text);
 };
-// One tap on Space mutes Jiwa while it listens, and another unmutes it. The
+// One tap on Space mutes KAI while it listens, and another unmutes it. The
 // microphone stays open, so unmuting is instant, but what it hears goes
 // nowhere: not to the AI, the question's answer or the island's voice.
 function setMuted(on) {
@@ -399,8 +399,8 @@ function setMuted(on) {
   ui("muted", on);
   haptic();
 }
-// Jiwa's own key presses reach the same keyboard state as the person's. A
-// Space that Jiwa sends (to pause a video, say) mustn't mute or stop it.
+// KAI's own key presses reach the same keyboard state as the person's. A
+// Space that KAI sends (to pause a video, say) mustn't mute or stop it.
 let ownKeysUntil = 0;
 async function ownKeys(send) {
   ownKeysUntil = Infinity;
@@ -416,7 +416,7 @@ function stepNote(text) {
   hub?.notify("step", text);
   island?.ui("status", text);
 }
-// On a MacBook with a notch Jiwa listens and works from the island, and the
+// On a MacBook with a notch KAI listens and works from the island, and the
 // floating bar opens only when asked for by name: its shortcut or Floating
 // controls. Other Macs and Windows keep the bar.
 function islandReady() {
@@ -430,7 +430,7 @@ function islandListens() {
 function stepAside() {
   if (!bar.isDestroyed() && bar.isVisible() && !bar.isFocused()) bar.hide();
 }
-// The app in front keeps the keyboard while Jiwa listens from the island.
+// The app in front keeps the keyboard while KAI listens from the island.
 function listenOnIsland() {
   stepAside();
   previous = driver.active?.();
@@ -525,7 +525,7 @@ const guard = new Guard({
     const spoken = await canHearAnswer(proposal.signal);
     const display = shared();
     // With a notch the question drops from the island, unless the bar is up,
-    // or was put aside for a picture and comes back for the question, or Jiwa
+    // or was put aside for a picture and comes back for the question, or KAI
     // works on another display.
     const notch =
       island?.available &&
@@ -577,7 +577,7 @@ const guard = new Guard({
   reviewMode,
   patchMatches: comparePatch,
 });
-// Jiwa is hands-free unless someone chose to review actions in Settings.
+// KAI is hands-free unless someone chose to review actions in Settings.
 function reviewMode() {
   return config.reviewMode || "never";
 }
@@ -695,8 +695,8 @@ updates.downloaded = () => metrics.send("update_downloaded");
 updates.announce = (version) => {
   if (!Notification.isSupported()) return;
   const notice = new Notification({
-    title: "Jiwa " + version + " is available",
-    body: "Open Jiwa to review the update.",
+    title: "KAI " + version + " is available",
+    body: "Open KAI to review the update.",
   });
   notice.on("click", () => hub?.show());
   notice.show();
@@ -711,7 +711,7 @@ function tellAboutUpdates() {
   if (waylandOnly || !config.onboarded || setup?.active) return;
   if (!updates.shouldTell(config.automaticUpdates)) return;
   ui("offer", {
-    title: tr("Opensky checks for updates"),
+    title: tr("KAI checks for updates"),
     text: tr(
       "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.",
     ),
@@ -825,7 +825,7 @@ function refreshSettings() {
   ui("prefs", data);
   setup?.send("prefs", data);
 }
-// Handlers answer only Opensky's own bar and setup window, never a frame
+// Handlers answer only KAI's own bar and setup window, never a frame
 // inside them.
 const ours = (event) =>
   setup?.owns(event) ||
@@ -851,11 +851,11 @@ handle("startAtLogin", (enabled) => {
 handle("openLink", (address) => {
   const url = URL.parse(address);
   if (url?.protocol !== "https:" || url.username || url.password)
-    throw Error("Opensky only opens secure web addresses.");
+    throw Error("KAI only opens secure web addresses.");
   return shell.openExternal(url.href);
 });
 handle("openSetup", (step) => setup.open(step));
-// Setup reports where it is. Once somebody reaches the practice, Opensky is
+// Setup reports where it is. Once somebody reaches the practice, KAI is
 // ready to use, so closing the window there doesn't start it over next time.
 const onboard = (next) => ({
   ...next,
@@ -912,7 +912,7 @@ handle("connector", async () => {
         {
           space: "There isn’t enough free space for the ChatGPT connector.",
           changed:
-            "The ChatGPT connector didn’t arrive intact, so Opensky threw it away. Try again.",
+            "The ChatGPT connector didn’t arrive intact, so KAI threw it away. Try again.",
         }[error.kind] ||
           "The ChatGPT connector couldn’t be downloaded. Check your internet connection.",
       );
@@ -964,7 +964,7 @@ handle("connect", async (choice) => {
     await checkKey(connection, model, secret).catch((error) => {
       throw error.text ? Error(tr(error.text, error.values)) : error;
     });
-  // Speech stays here whenever Opensky brings its own speech server.
+  // Speech stays here whenever KAI brings its own speech server.
   next.routerAudio =
     connection === "openrouter" &&
     !whisper &&
@@ -982,7 +982,7 @@ handle("connect", async (choice) => {
   // “Never ask” was a choice for the AI they had. Say that it ended.
   if (next.reviewMode !== before)
     end("notice", {
-      title: tr("Opensky asks again"),
+      title: tr("KAI asks again"),
       text: tr(
         "You switched AI, so it checks with you before anything that matters.",
       ),
@@ -1094,7 +1094,7 @@ handle("testAccess", async () => {
   if (driver.gnome) await testSharing();
   const frame = await media("frame");
   const image = nativeImage.createFromDataURL(frame);
-  if (image.isEmpty()) throw Error("Opensky couldn’t see the screen.");
+  if (image.isEmpty()) throw Error("KAI couldn’t see the screen.");
   if (!busy && !voice) ui("release");
   const state = permissionState();
   if (config.voice !== false && !hearsDirectly() && !linux)
@@ -1291,21 +1291,21 @@ function stop(message = "") {
   voice = busy = false;
   awaitingMic = false;
   muted = 0;
-  // The dashboard plays the closing chime and listens for Hey Jiwa again.
+  // The dashboard plays the closing chime and listens for Hey KAI again.
   if (listened) {
     hub?.notify("ended", "Voice session ended");
     haptic();
   }
   visibility?.restore();
-  presence?.setToolTip("Jiwa");
+  presence?.setToolTip("KAI");
   globalShortcut.unregister("Escape");
   ui("reset");
   if (message) problem(message);
 }
 function listeningTip() {
   return liveModels[provider()] || provider() === "minicpm"
-    ? tr("Opensky · Sharing screen and microphone")
-    : tr("Opensky · Listening");
+    ? tr("KAI · Sharing screen and microphone")
+    : tr("KAI · Listening");
 }
 function finish(message, kind = "done") {
   choice.finish();
@@ -1332,7 +1332,7 @@ function finish(message, kind = "done") {
   memoryInput = "";
   guard.reset(numbers.active || !!choice.task);
   visibility?.restore();
-  presence?.setToolTip(voice ? listeningTip() : "Jiwa");
+  presence?.setToolTip(voice ? listeningTip() : "KAI");
   disarm();
   busy = false;
   end(kind, message);
@@ -1494,7 +1494,7 @@ function mark(s) {
 async function openProgram(name) {
   if (process.platform === "win32" && name === "chrome") {
     await new Promise((ok, fail) => {
-      const child = require("node:child_process").spawn(jiwa.chrome(), [], {
+      const child = require("node:child_process").spawn(kai.chrome(), [], {
         detached: true,
         stdio: "ignore",
       });
@@ -2406,7 +2406,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         let directory;
         if (s.text === "choose") {
           const picked = await dialog.showOpenDialog({
-            title: "Where should Jiwa save the screenshot?",
+            title: "Where should KAI save the screenshot?",
             properties: ["openDirectory", "createDirectory"],
           });
           if (picked.canceled || !picked.filePaths[0])
@@ -2417,7 +2417,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         const file = await taskFiles.save(image, s.text, signal, directory);
         result =
           "Screenshot saved in " +
-          (directory ? "chosen folder" : s.text || "Pictures/Jiwa") +
+          (directory ? "chosen folder" : s.text || "Pictures/KAI") +
           ": " +
           file;
         stepNote(result);
@@ -2432,7 +2432,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           s.text,
           async () => {
             const picked = await dialog.showOpenDialog({
-              title: "Choose a file for Jiwa",
+              title: "Choose a file for KAI",
               properties: ["openFile"],
             });
             return picked.canceled ? null : picked.filePaths[0];
@@ -2464,7 +2464,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         if (reviewMode() !== "never") {
           const { response } = await dialog.showMessageBox({
             type: "question",
-            title: "Jiwa",
+            title: "KAI",
             message: "Attach this file to the current browser page?",
             detail:
               file +
@@ -2518,7 +2518,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         if (token !== epoch) return;
         const file = path.join(
           app.getPath("videos"),
-          "Opensky-" + Date.now() + ".webm",
+          "KAI-" + Date.now() + ".webm",
         );
         await fs.promises.writeFile(file, Buffer.from(data));
         result = localOnly
@@ -2548,7 +2548,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           if (!localOnly)
             result = [
               result,
-              `${s.text} was already open, so Jiwa switched to it instead of opening another.`,
+              `${s.text} was already open, so KAI switched to it instead of opening another.`,
             ]
               .filter(Boolean)
               .join(" ");
@@ -3199,7 +3199,7 @@ function connect(voiceSession = false) {
     if (process.platform === "win32") refreshApplications();
     if (tabReader && browserName(frontApp()?.id)) tabReader.prepare();
     if (!reviewing() && visibility.park()) {
-      presence?.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
+      presence?.setToolTip(voice ? listeningTip() : tr("KAI · Working"));
       settled = delay(55);
     }
   }
@@ -3224,7 +3224,7 @@ function connect(voiceSession = false) {
       languageInstructions(config.language),
       !linux &&
         Client === Gemini &&
-        "For short spoken requests to open a new tab, scroll, control a video, hover on a named button, minimize windows, arrange apps or websites, swap sides or undo a layout, call desktop once with a wait step. Jiwa resolves supported commands locally from the final transcript. A hover only moves the pointer. Never turn it into a click. For multi-step work check one result before acting on the next. Do not announce success before the desktop result. If the result is uncertain, say so and never repeat an uncertain click.",
+        "For short spoken requests to open a new tab, scroll, control a video, hover on a named button, minimize windows, arrange apps or websites, swap sides or undo a layout, call desktop once with a wait step. KAI resolves supported commands locally from the final transcript. A hover only moves the pointer. Never turn it into a click. For multi-step work check one result before acting on the next. Do not announce success before the desktop result. If the result is uncertain, say so and never repeat an uncertain click.",
       reviewMode() === "never" && handsFree,
       config.preferences,
     ]
@@ -3468,7 +3468,7 @@ ipcMain.on("audio", (event, bytes) => {
   }
   if (muted) {
     // A second of silence lets the AI end a turn cut off mid-word. After
-    // that nothing is sent until Jiwa is unmuted.
+    // that nothing is sent until KAI is unmuted.
     if (!reviewing() && performance.now() - muted < 1000)
       live?.audio(new Uint8Array(bytes?.byteLength || 0));
     return;
@@ -3481,7 +3481,7 @@ ipcMain.on("audio", (event, bytes) => {
       hub.window.isVisible() &&
       !hub.window.isMinimized()
     )
-      hub.window.webContents.send("jiwa:level", loudness(bytes));
+      hub.window.webContents.send("kai:level", loudness(bytes));
   }
   // While a question is open, nothing said reaches the AI.
   if (reviewing()) answer?.audio(bytes);
@@ -3522,7 +3522,7 @@ async function startListening(requested, automatic) {
   }
   if (!hearsDirectly() && !whisperLanguage(config.language))
     throw Error(
-      "Opensky can’t turn this language into text on this computer yet. Type instead, or choose another language.",
+      "KAI can’t turn this language into text on this computer yet. Type instead, or choose another language.",
     );
   if (mac)
     await requestMicrophone(systemPreferences, null).catch((error) => {
@@ -3682,7 +3682,7 @@ async function waylandCommand(event, input) {
       else mark(step);
     } else {
       if (previous?.error) throw previous.error;
-      if (!previous) throw Error("Focus a window before opening Opensky.");
+      if (!previous) throw Error("Focus a window before opening KAI.");
       await wayland.send(step, previous, guard.signal, () => {
         if (!bar.isFocused() || !previous)
           throw Error("Paused · The target changed. Ask again.");
@@ -3850,7 +3850,7 @@ async function continueChain(text, after, id) {
   return run(text, after);
 }
 function queueFollowUp(input) {
-  const later = jiwa.followUp.exec(input.trim());
+  const later = kai.followUp.exec(input.trim());
   if (
     !later ||
     (!busy && !chainTimer) ||
@@ -3874,7 +3874,7 @@ function directOpen(text) {
       task.steps[0]?.kind === "local" &&
       task.steps[0].step?.action === "open"
     );
-  return local(jiwa.splitCommand(text)[0], config.language)?.action === "open";
+  return local(kai.splitCommand(text)[0], config.language)?.action === "open";
 }
 async function run(input, after) {
   if (process.platform === "win32") refreshApplications();
@@ -3894,7 +3894,7 @@ async function run(input, after) {
   let desktopIntent = !isWorkflow(input) && desktopRequest(input);
   if (!desktopIntent && !isWorkflow(input)) {
     input = correctedLaunch(input, config.language);
-    const [head, rest] = jiwa.splitCommand(input);
+    const [head, rest] = kai.splitCommand(input);
     const firstTask = rest && desktopRequest(head);
     if (rest && (firstTask || local(head, config.language))) {
       desktopIntent = firstTask;
@@ -3911,7 +3911,7 @@ async function run(input, after) {
   acted = false;
   changedStreak = 0;
   const command = numberCommand(
-    jiwa.translateCommand(input),
+    kai.translateCommand(input),
     numbers.active,
     config.language,
   );
@@ -4170,11 +4170,11 @@ else
       notify: (body) => {
         const { Notification } = require("electron");
         if (Notification.isSupported())
-          new Notification({ title: "Jiwa", body }).show();
+          new Notification({ title: "KAI", body }).show();
       },
     });
     memory.init(
-      path.join(app.getPath("userData"), "jiwa-history.enc"),
+      path.join(app.getPath("userData"), "kai-history.enc"),
       safeStorage,
       config.rememberChats === true,
     );
@@ -4299,7 +4299,7 @@ else
           if (!bar.isDestroyed()) bar.hide();
           island.hide();
         },
-        // A click on the island opens Jiwa itself, not the bar.
+        // A click on the island opens KAI itself, not the bar.
         open: () => (hub ? hub.show() : show()),
         tr,
       });
@@ -4308,7 +4308,7 @@ else
       bar.on("show", () => island.render());
       bar.on("hide", () => island.render());
     }
-    // Two quick taps on Space turn Jiwa on, and off again. One tap on its
+    // Two quick taps on Space turn KAI on, and off again. One tap on its
     // own mutes or unmutes it while it listens.
     function updateSpaceWatch() {
       stopSpaceWatch?.();
@@ -4365,7 +4365,7 @@ else
       state: presenceState,
       choose,
       open: () => {
-        // In tray-only mode there is no taskbar button to restore Jiwa.
+        // In tray-only mode there is no taskbar button to restore KAI.
         if (process.platform === "win32" && config.show === "bar" && hub)
           return hub.show();
         return show();
@@ -4379,7 +4379,7 @@ else
     app.on("activate", (_, visible) => {
       if (setup?.active) return visible ? undefined : setup.returnToWindow();
       if (startedAtLogin && !barReady) return;
-      // With a notch, the Dock opens Jiwa itself; the bar waits to be asked.
+      // With a notch, the Dock opens KAI itself; the bar waits to be asked.
       if (islandReady() && hub) return hub.show();
       open();
     });
@@ -4412,7 +4412,7 @@ else
       barReady = true;
       if (startedAtLogin && waylandOnly) return;
       if (!waylandOnly) {
-        hub = jiwa.start({
+        hub = kai.start({
           hidden: startedAtLogin,
           trayOnly: process.platform === "win32" && config.show === "bar",
           toggleBar: () => toggle(true),
@@ -4463,7 +4463,7 @@ else
             if (op === "chooseFile") {
               taskFiles.current = null;
               const selection = await dialog.showOpenDialog(win, {
-                title: "Choose a file for Jiwa",
+                title: "Choose a file for KAI",
                 properties: ["openFile"],
               });
               if (!selection.canceled && !busy && !voice)
@@ -4603,7 +4603,7 @@ else
         return setup.open(config.setupStep || "welcome");
       if (process.argv.includes("--settings") && !waylandOnly)
         return choose("settings");
-      // With a notch Jiwa waits at the notch for double Space; the dashboard
+      // With a notch KAI waits at the notch for double Space; the dashboard
       // has opened, and the bar waits to be asked for.
       if (!islandReady()) visibility.showOnReady(show, voice);
     });

@@ -22,7 +22,7 @@ module.exports = async ({
     join(root, "app.asar"),
     packager.projectDir,
     electronPlatformName === "linux"
-      ? ["assets/icon.png", "packaging/omarchy/opensky.lua"]
+      ? ["assets/icon.png", "packaging/omarchy/kai.lua"]
       : [],
   );
   const packaged = JSON.parse(
@@ -32,7 +32,7 @@ module.exports = async ({
     ),
   );
   if (packaged.version !== require("../package.json").version)
-    throw Error("Packaged Jiwa version does not match the release.");
+    throw Error("Packaged KAI version does not match the release.");
   const extra = entries.find(
     (s) => !/^\/(app|assets|node_modules|package\.json)(\/|$)/.test(s),
   );
@@ -83,8 +83,8 @@ module.exports = async ({
       );
     return;
   }
-  // Jiwa ships without the bundled whisper and llama servers: voice goes
-  // straight to the live AI, and Windows speech handles Hey Jiwa.
+  // KAI ships without the bundled whisper and llama servers: voice goes
+  // straight to the live AI, and Windows speech handles Hey KAI.
   const name = "koffi-" + electronPlatformName + "-" + cpu;
   if (
     !existsSync(

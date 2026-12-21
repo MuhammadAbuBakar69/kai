@@ -18,7 +18,7 @@ let prefs,
   hint = "",
   over = false,
   voice = false,
-  // One tap on Space mutes Jiwa while it listens.
+  // One tap on Space mutes KAI while it listens.
   muted = false,
   audioReady = false,
   busy = false,
@@ -115,7 +115,7 @@ function refresh() {
   input.placeholder =
     !$("sheet").hidden && $("sheet").dataset.kind === "reply"
       ? tr("Ask a follow-up…")
-      : hint || tr("Ask Opensky…");
+      : hint || tr("Ask KAI…");
   $("words").hidden = idle || (mode === "listening" && !said && !quiet);
   $("words").textContent = quiet ? tr("Muted · Tap Space to unmute") : said;
   $("rec").hidden = !recording;

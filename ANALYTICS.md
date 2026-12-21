@@ -1,6 +1,6 @@
-# Jiwa desktop measurement
+# KAI desktop measurement
 
-Jiwa uses a GA4 Web stream with a Google tag in a dedicated Electron session. The static page at `https://jiwa.invalid/` is served in memory. It is not a public site. Page views and advertising features are disabled in the tag configuration. Keep Enhanced Measurement off for this stream. The GitHub repository page does not run the tag.
+KAI uses a GA4 Web stream with a Google tag in a dedicated Electron session. The static page at `https://kai.invalid/` is served in memory. It is not a public site. Page views and advertising features are disabled in the tag configuration. Keep Enhanced Measurement off for this stream. The GitHub repository page does not run the tag.
 
 ## Reading reports
 
