@@ -78,11 +78,36 @@ jobs:
       - run: npm ci
       - name: Include the Apple silicon native module on the Intel builder
         run: npm install --no-save --force --ignore-scripts @koromix/koffi-darwin-arm64@3.5.0
-      - name: Build the disk image and zip for Apple silicon
+      - name: Build the zip for Apple silicon
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
         # Ad-hoc signed, not notarized: see the README for the first launch.
-        run: npx electron-builder --mac dmg zip --arm64 --publish never -c.mac.identity=-
+        run: npx electron-builder --mac zip --arm64 --publish never -c.mac.identity=-
+      - name: Build the disk image for Apple silicon
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        # dmgbuild can fail with `hdiutil: couldn't eject - Resource busy` on a
+        # shared runner. That is an environment fault, not a build fault, so the
+        # disk image is built separately and retried after detaching leftovers.
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            echo "dmg attempt $attempt"
+            if npx electron-builder --mac dmg --arm64 --publish never -c.mac.identity=-; then
+              echo "dmg built on attempt $attempt"
+              exit 0
+            fi
+            hdiutil detach -force /Volumes/KAI* 2>/dev/null || true
+            hdiutil info | awk '/^\/dev\/disk/{print $1}' | xargs -r -n1 hdiutil detach -force 2>/dev/null || true
+            sleep 15
+          done
+          echo "dmg could not be built after 3 attempts" >&2
+          exit 1
+      - name: Confirm both artefacts exist
+        run: |
+          ls -la dist
+          test -n "$(find dist -maxdepth 1 -name 'KAI-*-mac-arm64.dmg' -size +1M)"
+          test -n "$(find dist -maxdepth 1 -name 'KAI-*-mac-arm64.zip' -size +1M)"
       - run: node scripts/verify-update.js darwin arm64
       - name: Upload to the release
         env:
