@@ -45,6 +45,11 @@ function whisperLanguage(value) {
   const token = aliases[base] || base;
   return whisperCodes.has(token) ? token : null;
 }
+// A reply must use the script the person typed, not the script of the selected
+// language. Roman Urdu or Hinglish input answered in Devanagari reads as a
+// different language to the person who typed it.
+const script =
+  " Match the script of the latest request: Latin-letter input (Hinglish, Roman Urdu or Roman Hindi) gets a Latin-letter reply only, never Devanagari or Arabic script, even when Hindi or Urdu is the selected language. Devanagari input may be answered in Devanagari.";
 function languageInstructions(value) {
   const id = languageCode(value);
   const rule =
@@ -59,6 +64,7 @@ function languageInstructions(value) {
           ".";
   return (
     rule +
+    script +
     " Honor explicit language requests. Preserve literal text, names and UI labels. Keep tool names, parameters, app IDs and shortcut keys unchanged."
   );
 }
