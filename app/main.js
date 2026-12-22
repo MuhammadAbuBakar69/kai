@@ -91,7 +91,7 @@ const {
 const { setOption } = require("./options");
 const { checkKey, inspectServer } = require("./connections");
 const { trouble, unanswered, unsure } = require("./trouble");
-const { serviceName, isLive } = require("./ai");
+const { services, serviceName, isLive } = require("./ai");
 const { Hotkey, labels } = require("./hotkey");
 const { watchDoubleSpace } = require("./double-space");
 const { Island, spaceAction, haptic } = require("./island");
@@ -1016,6 +1016,12 @@ function readSavedServerKey(address) {
   const next = { ...config, customBaseUrl: normalizeBaseUrl(address) };
   return readKey("custom", next, safeStorage, providerEnv) || "";
 }
+// The Gemini models KAI ships with, used when discovery cannot run.
+const staticGoogleModels = () =>
+  services
+    .flatMap((service) => service.models || [])
+    .filter((m) => m.connection === "google" || m.connection === "gemini")
+    .map(({ id, name }) => ({ id, name }));
 let routerList;
 // Everything the current service offers, for people who want another model.
 handle("models", async () => {
@@ -1024,8 +1030,12 @@ handle("models", async () => {
     openrouter: async () => (routerList = await catalog()),
     trustedrouter: trustedRouterModels,
     vercel: gatewayModels,
+    // A missing, rejected or unreachable key must not empty the list.
     google: async () =>
-      geminiProvider.listModels(readKey("google", config, safeStorage, providerEnv)),
+      geminiProvider.listModelsOrFallback(
+        readKey("google", config, safeStorage, providerEnv),
+        () => staticGoogleModels(),
+      ),
     deepseek: async () =>
       deepseekModels(readKey("deepseek", config, safeStorage, providerEnv)),
     chatgpt: () => account(false),

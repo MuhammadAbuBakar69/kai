@@ -286,3 +286,48 @@ test("the real @google/genai package loads and exposes the methods KAI depends o
   for (const m of ["generateContent", "generateContentStream", "list", "countTokens"])
     assert.equal(typeof ai.models[m], "function", m);
 });
+
+// KAI: model discovery must never leave the picker empty. A missing or rejected
+// key used to throw and break Settings; it now falls back to the shipped list.
+test("model discovery falls back instead of breaking the model picker", async () => {
+  const shipped = [{ id: "gemini-4-neon", name: "Gemini Neon" }];
+  const live = [{ id: "gemini-4-carbon", name: "Gemini Carbon" }];
+
+  // No key at all.
+  assert.deepEqual(
+    await sdk.listModelsOrFallback("", () => shipped, {
+      listModels: async () => { throw new Error("Add a Google AI Studio API key first."); },
+    }),
+    shipped,
+  );
+
+  // A rejected key.
+  assert.deepEqual(
+    await sdk.listModelsOrFallback("bad", () => shipped, {
+      listModels: async () => { throw Object.assign(new Error("API key not valid"), { status: 400 }); },
+    }),
+    shipped,
+  );
+
+  // The service answered, but with nothing usable.
+  assert.deepEqual(
+    await sdk.listModelsOrFallback("k", () => shipped, { listModels: async () => [] }),
+    shipped,
+  );
+
+  // A real list wins.
+  assert.deepEqual(
+    await sdk.listModelsOrFallback("k", () => shipped, { listModels: async () => live }),
+    live,
+  );
+
+  // A static fallback array works too, and a missing one never returns undefined.
+  assert.deepEqual(
+    await sdk.listModelsOrFallback("k", shipped, { listModels: async () => { throw new Error("x"); } }),
+    shipped,
+  );
+  assert.deepEqual(
+    await sdk.listModelsOrFallback("k", undefined, { listModels: async () => { throw new Error("x"); } }),
+    [],
+  );
+});

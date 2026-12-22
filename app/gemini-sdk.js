@@ -351,8 +351,23 @@ function registerDefault() {
   try { return register(gemini); } catch { return gemini; }
 }
 
+// Model discovery must never break Settings. A missing key, a rejected key or a
+// network blip falls back to the catalogue KAI ships with, so the picker always
+// has something usable. `options.listModels` exists so tests can inject one.
+async function listModelsOrFallback(key, fallback, options = {}) {
+  const list = options.listModels || ((k, o) => gemini.listModels(k, o));
+  try {
+    const models = await list(key, options);
+    if (Array.isArray(models) && models.length) return models;
+  } catch {
+    // Deliberately silent: the caller only needs a usable list.
+  }
+  return typeof fallback === "function" ? fallback() : fallback || [];
+}
+
 module.exports = {
   createGemini,
+  listModelsOrFallback,
   gemini,
   registerDefault,
   redact,
